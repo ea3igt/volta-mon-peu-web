@@ -3,23 +3,23 @@
     "title": "La volta al món a peu",
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
-    "data_as_of": "2026-11-13",
-    "updated_at": "2026-11-13T16:06:13+00:00",
-    "source_updated_at": "2026-11-13T11:03:54+00:00",
-    "source_fingerprint": "2348d3dee3619a33",
-    "current_territory": "Pakistan"
+    "data_as_of": "2026-12-07",
+    "updated_at": "2026-12-07T11:46:16+00:00",
+    "source_updated_at": "2026-12-07T11:38:53+00:00",
+    "source_fingerprint": "de666ada62441800",
+    "current_territory": "Índia"
   },
   "summary": {
-    "total_km": 8614.1,
-    "walking_days": 258,
-    "natural_days": 349,
-    "walking_average_km": 33.4,
-    "natural_average_km": 24.7,
-    "tracks": 269,
-    "territories": 13,
+    "total_km": 8614.9,
+    "walking_days": 259,
+    "natural_days": 373,
+    "walking_average_km": 33.3,
+    "natural_average_km": 23.1,
+    "tracks": 270,
+    "territories": 14,
     "first_date": "2025-11-30",
-    "last_date": "2026-11-13",
-    "straight_km": 6375.9,
+    "last_date": "2026-12-07",
+    "straight_km": 6376.5,
     "route_ratio": 1.35
   },
   "route": [
@@ -3274,6 +3274,10 @@
     [
       74.57299,
       31.60453
+    ],
+    [
+      74.58062,
+      31.60552
     ]
   ],
   "route_segments": [
@@ -6583,6 +6587,10 @@
       [
         74.57299,
         31.60453
+      ],
+      [
+        74.58062,
+        31.60552
       ]
     ]
   ],
@@ -158901,6 +158909,22 @@
       [
         74.57299,
         31.60453
+      ],
+      [
+        74.57505,
+        31.60494
+      ],
+      [
+        74.57715,
+        31.60515
+      ],
+      [
+        74.57926,
+        31.60536
+      ],
+      [
+        74.58062,
+        31.60552
       ]
     ]
   ],
@@ -161418,6 +161442,126 @@
       "date": "2026-11-13",
       "km": 27.45,
       "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-14",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-15",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-16",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-17",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-18",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-19",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-20",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-21",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-22",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-23",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-24",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-25",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-26",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-27",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-28",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-29",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-11-30",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-01",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-02",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-03",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-04",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-05",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-06",
+      "km": 0.0,
+      "cumulative": 8614.1
+    },
+    {
+      "date": "2026-12-07",
+      "km": 0.75,
+      "cumulative": 8614.85
     }
   ],
   "distance_milestones": [
@@ -161669,6 +161813,17 @@
       "elevation_gain_m": 9400,
       "map_lon": 73.19962,
       "map_lat": 34.32993
+    },
+    {
+      "name": "Índia",
+      "km": 0.8,
+      "stages": 1,
+      "natural_days": 1,
+      "average_speed_kmh": null,
+      "average_stage_km": 0.8,
+      "elevation_gain_m": 0,
+      "map_lon": 74.57926,
+      "map_lat": 31.60536
     }
   ],
   "territory_timeline": [
@@ -161723,6 +161878,10 @@
     {
       "date": "2026-10-01",
       "name": "Pakistan"
+    },
+    {
+      "date": "2026-12-07",
+      "name": "Índia"
     }
   ],
   "months": [
@@ -161816,6 +161975,13 @@
       "km": 336.0,
       "days": 10,
       "average": 33.6
+    },
+    {
+      "key": "2026-12",
+      "label": "des.",
+      "km": 0.8,
+      "days": 1,
+      "average": 0.8
     }
   ],
   "geographic_extremes": {
@@ -161923,12 +162089,12 @@
       "adjusted_heart_rate_bpm": 105.1
     },
     "current": {
-      "date": "2026-11-13",
-      "period_start": "2026-10-17",
-      "index": 102.7,
-      "adjusted_heart_rate_bpm": 102.3,
-      "windows": 923,
-      "hours": 76.9
+      "date": "2026-12-07",
+      "period_start": "2026-11-10",
+      "index": 100.8,
+      "adjusted_heart_rate_bpm": 104.3,
+      "windows": 25,
+      "hours": 2.1
     },
     "series": [
       {
@@ -162300,12 +162466,44 @@
         "hours": 82.8
       },
       {
-        "date": "2026-11-13",
-        "period_start": "2026-10-17",
-        "index": 102.7,
-        "adjusted_heart_rate_bpm": 102.3,
-        "windows": 923,
-        "hours": 76.9
+        "date": "2026-11-15",
+        "period_start": "2026-10-19",
+        "index": 102.5,
+        "adjusted_heart_rate_bpm": 102.5,
+        "windows": 875,
+        "hours": 72.9
+      },
+      {
+        "date": "2026-11-22",
+        "period_start": "2026-10-26",
+        "index": 101.8,
+        "adjusted_heart_rate_bpm": 103.3,
+        "windows": 671,
+        "hours": 55.9
+      },
+      {
+        "date": "2026-11-29",
+        "period_start": "2026-11-02",
+        "index": 102.4,
+        "adjusted_heart_rate_bpm": 102.6,
+        "windows": 455,
+        "hours": 37.9
+      },
+      {
+        "date": "2026-12-06",
+        "period_start": "2026-11-09",
+        "index": 104.2,
+        "adjusted_heart_rate_bpm": 100.8,
+        "windows": 80,
+        "hours": 6.7
+      },
+      {
+        "date": "2026-12-07",
+        "period_start": "2026-11-10",
+        "index": 100.8,
+        "adjusted_heart_rate_bpm": 104.3,
+        "windows": 25,
+        "hours": 2.1
       }
     ],
     "coverage": {
@@ -162336,9 +162534,9 @@
       "end": "2026-06-20"
     },
     "longest_pause": {
-      "days": 17,
-      "start": "2026-05-08",
-      "end": "2026-05-24"
+      "days": 23,
+      "start": "2026-11-14",
+      "end": "2026-12-06"
     },
     "altitude_max": {
       "value": 4372.6,
@@ -162372,8 +162570,8 @@
     }
   },
   "digital_trace": {
-    "gps_points": 1335771,
-    "sampled_hours": 2194,
+    "gps_points": 1336345,
+    "sampled_hours": 2195,
     "typical_interval_seconds": 5.19,
     "continuous_gap_limit_seconds": 3600
   }
