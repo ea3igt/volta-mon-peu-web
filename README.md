@@ -49,6 +49,14 @@ El càlcul segueix l’ordre cronològic dels tracks i les distàncies de `route
 
 Proves del càlcul: `python scripts/test_distance_milestones.py`.
 
+## Dies de viatge i capítols de YouTube
+
+Els extrems geogràfics, els episodis de temperatura màxima i els extrems cardíacs mostren la data i **«Dia XX del viatge»**, amb el 30/11/2025 com a dia 1, també durant descansos. Aquest mateix text enllaça al capítol corresponent d’[Enric Adventures](https://www.youtube.com/@EnricAdventures), en una pestanya nova, quan hi ha una única coincidència verificada pel número de dia del títol. Les mitjanes i els totals continuen referits al conjunt del període.
+
+`scripts/youtube_chapters.py` consulta el catàleg públic de la pestanya de vídeos del canal `UCDawX1bxeC4-hZiGnkqevbw`, sense credencials, reproducció de vídeos ni clau d’API. Reconeix títols de «La Volta al Món a Peu», inclosos diversos dies en un mateix capítol. No utilitza la data de publicació per assignar-los. El catàleg queda a `youtube` dins de `data/stats.json` i es refresca durant els recàlculs habituals, també en els dos reforços diaris encara que no hi hagi tracks nous. Un número absent o ambigu es mostra sense enllaç.
+
+La primera consulta recupera l’històric fins al dia 1; les següents incorporen vídeos recents fins a retrobar el catàleg conegut. Les lectures tenen límit de mida (8 MiB), temps i paginació (20 pàgines). Si YouTube falla o canvia el seu format públic, es conserva l’índex ja verificat i la resta de la web continua actualitzant-se. Només es desen identificadors, títols públics i dies; mai identificadors de visitant ni tokens de pàgina. `--no-youtube` conserva el catàleg existent per treballar sense xarxa. Les proves de correspondència s’executen amb `python scripts/test_youtube_chapters.py` i també a GitHub Actions.
+
 ## Analítica de visites
 
 El web utilitza **Cloudflare Web Analytics**, mitjançant el fragment oficial inclòs al final d’`index.html`. El servei comença a comptar visites i pàgines vistes des de l’activació; no recupera dades anteriors i no identifica visitants individuals.

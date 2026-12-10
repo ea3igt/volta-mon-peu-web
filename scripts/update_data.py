@@ -21,6 +21,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+if __package__:
+    from .youtube_chapters import update_catalog
+else:
+    from youtube_chapters import update_catalog
+
 
 REPO_ZIP = "https://github.com/Ercoman2/GPX-LVM/archive/refs/heads/main.zip"
 SOURCE_URL = "https://github.com/Ercoman2/GPX-LVM"
@@ -1051,6 +1056,7 @@ def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: 
             "source_updated_at": source_latest_time.astimezone(timezone.utc).isoformat() if source_latest_time else None,
             "source_fingerprint": routes_digest,
             "current_territory": current_territory,
+            "journey_start_date": JOURNEY_START.isoformat(),
         },
         "summary": {
             "total_km": round(total_km, 1),
@@ -1120,12 +1126,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, help="Carpeta local del repositori GPX-LVM")
     parser.add_argument("--no-geocode", action="store_true", help="No consulta nous topònims")
+    parser.add_argument("--no-youtube", action="store_true", help="Conserva el catàleg de YouTube sense consultar-lo")
     args = parser.parse_args()
 
     project = Path(__file__).resolve().parents[1]
     cache_path = project / "data" / "geocode-cache.json"
     cities_path = project / "data" / "major-cities.json"
     output_path = project / "data" / "stats.json"
+    previous_stats = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() else {}
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     city_reference = json.loads(cities_path.read_text(encoding="utf-8"))["cities"]
     temporary = None
@@ -1135,13 +1143,16 @@ def main() -> None:
         else:
             source, temporary = download_source()
         stats = build_stats(source, cache, not args.no_geocode, city_reference)
+        if args.no_youtube:
+            stats["youtube"] = previous_stats.get("youtube", {})
+        else:
+            stats["youtube"] = update_catalog(previous_stats.get("youtube"))
 
         # `updated_at` descriu l'última actualització real de les dades, no cada
         # intent de comprovació. Si tot el contingut calculat és idèntic al que
         # ja hi havia, conservem la marca temporal anterior perquè el fitxer no
         # generi un commit ni una publicació buits.
         if output_path.exists():
-            previous_stats = json.loads(output_path.read_text(encoding="utf-8"))
             comparable_previous = json.loads(json.dumps(previous_stats))
             comparable_current = json.loads(json.dumps(stats))
             comparable_previous.get("meta", {}).pop("updated_at", None)

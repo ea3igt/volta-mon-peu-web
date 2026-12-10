@@ -92,6 +92,42 @@ function detailItem(label, value, context = "", meta = "") {
   return item;
 }
 
+function journeyDay(value) {
+  if (!value) return null;
+  const start = stats.meta.journey_start_date || "2025-11-30";
+  const day = Math.round((Date.parse(`${value.slice(0, 10)}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86400000) + 1;
+  return Number.isInteger(day) && day >= 1 ? day : null;
+}
+
+function journeyDayElement(value) {
+  const day = journeyDay(value);
+  if (day == null) return document.createTextNode("");
+  const candidates = (stats.youtube?.videos || []).filter(video =>
+    /^[A-Za-z0-9_-]{11}$/.test(video.id) && video.days?.includes(day));
+  const chapter = candidates.length === 1 ? candidates[0] : null;
+  const element = document.createElement(chapter ? "a" : "span");
+  element.textContent = `Dia ${number0.format(day)} del viatge`;
+  if (chapter) {
+    element.href = `https://www.youtube.com/watch?v=${chapter.id}`;
+    element.target = "_blank";
+    element.rel = "noopener noreferrer";
+    element.title = chapter.title;
+  }
+  return element;
+}
+
+function datedDetailItem(label, value, record, dateLabel, meta) {
+  const item = detailItem(label, value, "", meta);
+  const timing = document.createElement("span");
+  timing.className = "detail-date";
+  timing.append(document.createTextNode(dateLabel));
+  if (journeyDay(record.date) != null) {
+    timing.append(document.createTextNode(" · "), journeyDayElement(record.date));
+  }
+  item.insertBefore(timing, item.querySelector("span"));
+  return item;
+}
+
 function renderTextContent() {
   const { summary, meta } = stats;
   setText("trajecte-title", formatJourneyTitle(meta.current_territory));
@@ -171,21 +207,21 @@ function renderDetails() {
     const mainValue = key === "north" || key === "south"
       ? `${Math.abs(record.lat).toLocaleString("ca-ES", { minimumFractionDigits: 5, maximumFractionDigits: 5 })}° ${record.lat >= 0 ? "N" : "S"}`
       : `${Math.abs(record.lon).toLocaleString("ca-ES", { minimumFractionDigits: 5, maximumFractionDigits: 5 })}° ${record.lon >= 0 ? "E" : "O"}`;
-    return detailItem(label, mainValue, `${formatDate(record.date)} · ${record.place}`, coordinatesPrecise(record));
+    return datedDetailItem(label, mainValue, record, formatDate(record.date), `${record.place} · ${coordinatesPrecise(record)}`);
   });
   geographic.replaceChildren(...geographicItems);
 
   const temperature = document.getElementById("temperature-list");
   const temperatureItems = [];
   for (const event of stats.temperature.max_episodes) {
-    temperatureItems.push(detailItem("Màxima", `${number0.format(stats.temperature.max)} °C`, localInterval(event), `${event.place} · ${coordinatesPrecise(event)}`));
+    temperatureItems.push(datedDetailItem("Màxima", `${number0.format(stats.temperature.max)} °C`, event, localInterval(event), `${event.place} · ${coordinatesPrecise(event)}`));
   }
   temperature.replaceChildren(...temperatureItems);
 
   const heart = document.getElementById("heart-list");
   const heartItems = [
-    detailItem("Màxima", `${number0.format(stats.heart_rate.max.value)} bpm`, formatLocal(stats.heart_rate.max.local_time, true), `${stats.heart_rate.max.place} · ${coordinatesPrecise(stats.heart_rate.max)}`),
-    detailItem("Mínima", `${number0.format(stats.heart_rate.min.value)} bpm`, formatLocal(stats.heart_rate.min.local_time, true), `${stats.heart_rate.min.place} · ${coordinatesPrecise(stats.heart_rate.min)}`),
+    datedDetailItem("Màxima", `${number0.format(stats.heart_rate.max.value)} bpm`, stats.heart_rate.max, formatLocal(stats.heart_rate.max.local_time, true), `${stats.heart_rate.max.place} · ${coordinatesPrecise(stats.heart_rate.max)}`),
+    datedDetailItem("Mínima", `${number0.format(stats.heart_rate.min.value)} bpm`, stats.heart_rate.min, formatLocal(stats.heart_rate.min.local_time, true), `${stats.heart_rate.min.place} · ${coordinatesPrecise(stats.heart_rate.min)}`),
     detailItem("Mitjana del sensor", `${number0.format(stats.heart_rate.average)} bpm`, "lectures vàlides del rastre"),
   ];
   heart.replaceChildren(...heartItems);

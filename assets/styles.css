@@ -571,6 +571,8 @@ h3 {
 
 .detail-list { margin: 0; }
 .detail-list dd { font-size: 1.05rem; }
+.detail-list .detail-date > span { display: inline; margin: 0; font-size: inherit; }
+.detail-date a { color: var(--route); }
 
 .country-table-wrap {
   overflow-x: auto;

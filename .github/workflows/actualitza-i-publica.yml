@@ -78,6 +78,9 @@ jobs:
       - name: Comprova els límits i la recuperació del planificador
         run: node scripts/test_worker.mjs
 
+      - name: Comprova la correspondència dels capítols de YouTube
+        run: python scripts/test_youtube_chapters.py
+
       - name: Recalcula les estadístiques dels GPX
         run: python scripts/update_data.py
 
