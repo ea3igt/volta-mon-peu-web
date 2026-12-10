@@ -21,7 +21,7 @@ Des de l’arrel del projecte:
 python scripts/update_data.py
 ```
 
-L’script descarrega la branca `main` del repositori públic `Ercoman2/GPX-LVM`, recalcula totes les magnituds i actualitza `data/stats.json`. Els topònims es desen a `data/geocode-cache.json` per evitar consultes repetides.
+L’script descarrega la branca `main` del repositori públic `Ercoman2/GPX-LVM`, recalcula totes les magnituds, renova el catàleg públic de capítols de YouTube i actualitza `data/stats.json`. Els topònims es desen a `data/geocode-cache.json` per evitar consultes repetides.
 
 Per treballar amb una còpia local dels GPX:
 
@@ -43,7 +43,7 @@ En restaurar una pestanya, el web força una recàrrega amb una URL temporal sen
 
 ## Fites de cada 1.000 km
 
-Al final de «Temps i distància», la taula «Cada 1.000 quilòmetres» mostra totes les fites assolides: quilòmetre, data i hora local amb desplaçament UTC, dia natural del viatge (30/11/2025 = dia 1), coordenades enllaçades a OpenStreetMap i referència geogràfica propera.
+Al final de «Temps i distància», la taula «Cada 1.000 quilòmetres» mostra totes les fites assolides: quilòmetre, data i hora local amb desplaçament UTC, dia natural del viatge (30/11/2025 = dia 1), coordenades enllaçades a OpenStreetMap i referència geogràfica propera. El número de la columna «Dia del viatge» enllaça directament al capítol corresponent de YouTube quan hi ha una coincidència única verificada; conserva el format numèric compacte de la taula.
 
 El càlcul segueix l’ordre cronològic dels tracks i les distàncies de `routes.csv`, igual que el total de la web. Reprodueix el còmput tridimensional de la font (`gpxpy.length_3d`, amb altitud i radi WGS84); s’ha comprovat que coincideix amb el manifest a les vuit etapes de les fites inicials. Dins de cada track, normalitza la longitud contínua a la distància del manifest si cal i interpola coordenades i hora entre els dos punts que envolten la fita. No uneix segments GPX separats ni inventa hores si falten marques temporals. La posició i l’hora són estimacions, no mesures exactes. La columna «Lloc» mostra només localitat, regió i país, separats per punts volats, sense carrers, codis postals ni subdivisions addicionals. Nominatim consulta l’adreça estructurada i conserva aquesta etiqueta breu amb claus `milestone-place:` a `data/geocode-cache.json`; una consulta fallida es torna a intentar en actualitzacions posteriors. Les fites noves s’incorporen automàticament en cada recàlcul.
 
@@ -51,11 +51,17 @@ Proves del càlcul: `python scripts/test_distance_milestones.py`.
 
 ## Dies de viatge i capítols de YouTube
 
-Els extrems geogràfics, els episodis de temperatura màxima i els extrems cardíacs mostren la data i **«Dia XX del viatge»**, amb el 30/11/2025 com a dia 1, també durant descansos. Aquest mateix text enllaça al capítol corresponent d’[Enric Adventures](https://www.youtube.com/@EnricAdventures), en una pestanya nova, quan hi ha una única coincidència verificada pel número de dia del títol. Les mitjanes i els totals continuen referits al conjunt del període.
+Els extrems geogràfics, els episodis de temperatura màxima i els extrems cardíacs mostren la data i **«Dia XX del viatge»**, amb el 30/11/2025 com a dia 1, també durant descansos. Aquest mateix text enllaça al capítol corresponent d’[Enric Adventures](https://www.youtube.com/@EnricAdventures), en una pestanya nova, quan hi ha una única coincidència verificada pel número de dia del títol. No s’hi afegeix un botó ni un text separat de «Veure capítol».
+
+A «Una ruta fora d’escala» s’aplica el mateix criteri a les quatre fites amb un dia concret: etapa més llarga, velocitat màxima, altitud màxima i dia amb més desnivell positiu. Les ratxes, pauses, mitjanes i totals continuen referits als seus períodes i no s’atribueixen a un únic dia ni capítol.
+
+Les tres seccions reutilitzen `journeyDayElement` d’`assets/app.js`. En carregar les dades, tant el text del dia com l’enllaç es calculen de nou a partir de la **data vigent del registre** i del **catàleg vigent de capítols**, sense fixar URLs dins de cada rècord. Un canvi de data actualitza el dia i el vídeo; una coincidència nova permet afegir l’enllaç, i una coincidència absent o ambigua deixa el dia com a text. El còmput utilitza dates de calendari en UTC per evitar desviacions pel canvi d’hora. A la taula de quilòmetres també es deriva el dia de la data, perquè un `journey_day` antic no pugui descoordinar el número i l’enllaç.
 
 `scripts/youtube_chapters.py` consulta el catàleg públic de la pestanya de vídeos del canal `UCDawX1bxeC4-hZiGnkqevbw`, sense credencials, reproducció de vídeos ni clau d’API. Reconeix títols de «La Volta al Món a Peu», inclosos diversos dies en un mateix capítol. No utilitza la data de publicació per assignar-los. El catàleg queda a `youtube` dins de `data/stats.json` i es refresca durant els recàlculs habituals, també en els dos reforços diaris encara que no hi hagi tracks nous. Un número absent o ambigu es mostra sense enllaç.
 
-La primera consulta recupera l’històric fins al dia 1; les següents incorporen vídeos recents fins a retrobar el catàleg conegut. Les lectures tenen límit de mida (8 MiB), temps i paginació (20 pàgines). Si YouTube falla o canvia el seu format públic, es conserva l’índex ja verificat i la resta de la web continua actualitzant-se. Només es desen identificadors, títols públics i dies; mai identificadors de visitant ni tokens de pàgina. `--no-youtube` conserva el catàleg existent per treballar sense xarxa. Les proves de correspondència s’executen amb `python scripts/test_youtube_chapters.py` i també a GitHub Actions.
+La primera consulta recupera l’històric fins al dia 1; les següents incorporen vídeos recents fins a retrobar el catàleg conegut. Les lectures tenen límit de mida (8 MiB), temps i paginació (20 pàgines). Si YouTube falla o canvia el seu format públic, es conserva l’índex ja verificat i la resta de la web continua actualitzant-se. Només es desen identificadors, títols públics i dies; mai identificadors de visitant ni tokens de pàgina. `--no-youtube` conserva el catàleg existent per treballar sense xarxa.
+
+Les 10 proves de correspondència s’executen amb `python scripts/test_youtube_chapters.py`. Les cinc proves de `node scripts/test_journey_links.mjs` comproven el dia inicial i els canvis d’hora, la renovació del dia i el vídeo quan canvia una data, l’aparició posterior d’un capítol i la substitució o ambigüitat dels vídeos. Ambdues suites s’executen a GitHub Actions, juntament amb les proves del planificador.
 
 ## Analítica de visites
 
@@ -87,14 +93,14 @@ Com a reforç, GitHub Actions conserva dues actualitzacions programades a les **
 
 Quan Cloudflare detecta un canvi, i també en les dues execucions de reforç, GitHub Actions fa aquest procés:
 
-1. descarregar els GPX i recalcular les dades;
-2. desar els canvis al repositori quan hi hagi una etapa nova;
+1. descarregar els GPX, recalcular les dades i renovar el catàleg de YouTube;
+2. desar els canvis al repositori quan hi hagi dades noves o canvis en el catàleg de capítols;
 3. comparar el fingerprint de `data/stats.json` del repositori amb el que serveix realment GitHub Pages;
 4. publicar el web si les dades han canviat o si la versió pública ha quedat endarrerida.
 
 `scripts/update_data.py` conserva `meta.updated_at` quan totes les dades calculades són idèntiques; per tant, una comprovació sense novetats no modifica artificialment `data/stats.json`. Els reforços de les 00:37 i les 12:37 sempre recalculen la font completa, de manera que també poden detectar correccions d'un GPX encara que `routes.csv` no hagi canviat. Si el repositori i el web públic ja coincideixen, ometen el commit i el desplegament.
 
-La segona comprovació evita un punt feble: si GitHub aconsegueix desar les dades noves al repositori però falla durant el desplegament de Pages, la següent execució detecta que el fingerprint públic encara és antic i torna a publicar encara que el recàlcul ja no generi cap canvi. Si no es pot descarregar o interpretar el `stats.json` públic, el workflow aplica un criteri segur i també intenta publicar.
+La segona comprovació evita un punt feble: si GitHub aconsegueix desar dades noves dels GPX al repositori però falla durant el desplegament de Pages, la següent execució detecta que el fingerprint públic encara és antic i torna a publicar encara que el recàlcul ja no generi cap canvi. Si no es pot descarregar o interpretar el `stats.json` públic, el workflow aplica un criteri segur i també intenta publicar. El fingerprint identifica el manifest GPX, no tot el catàleg de YouTube ni el codi: per diagnosticar canvis exclusius d’enllaços o de presentació, cal comprovar també el catàleg i els fitxers realment publicats. Una execució manual continua permetent forçar-ne la publicació.
 
 Els `push` a `main` continuen activant el procés, però només forcen una publicació si modifiquen fitxers visibles (`index.html`, `assets/` o `data/`), si el recàlcul canvia les dades o si el web públic està endarrerit. Per tant, canvis exclusivament documentals o tècnics —com `README.md`, `cloudflare/`, `scripts/` o `.github/`— no generen un desplegament innecessari quan les dades ja estan sincronitzades. L'execució manual des de GitHub Actions sí que continua forçant la publicació. A Cloudflare, una comprovació sense novetats apareix a **Observability** amb el missatge `No hi ha dades noves; no s'inicia GitHub.`; quan detecta un canvi, apareix `Workflow de GitHub iniciat correctament.` i a GitHub es crea una execució `workflow_dispatch`.
 
@@ -140,3 +146,7 @@ Per activar-ho, crea un repositori de GitHub amb aquests fitxers i, a **Settings
 - La velocitat màxima rebutja salts GPS i exigeix una finestra contínua d’almenys cinc minuts amb cadència registrada.
 - L'índex d'eficiència aeròbica és relatiu al mateix viatger: combina finestres de cinc minuts, demanda metabòlica estimada per velocitat i pendent, ajust per altitud i moment de l'etapa, i una mediana mòbil de 28 dies. No s'ha d'interpretar com una prova de laboratori.
 - El desnivell positiu es calcula sobre un perfil reomplert cada 10 metres. Només se sumen pujades confirmades d’almenys 3 metres, que es tanquen quan el perfil baixa 3 metres des del cim local; així s’eviten les petites oscil·lacions del GPS sense perdre els ascensos reals.
+
+## Continuïtat entre xats
+
+Per reprendre el projecte, llegir íntegrament aquest README i el document vigent indicat a `CarryOn/README.md` dins de la carpeta local. El README conserva els criteris estables i el Carry-On recull l’estat verificat, les decisions validades, les versions publicades i les tasques pendents. Els Carry-On anteriors són històrics i es preserven; `CarryOn/` queda fora dels commits llevat de petició expressa. Abans de modificar res, revisar els fitxers actuals i sincronitzar les dades automàtiques amb `git pull --ff-only origin main`.
