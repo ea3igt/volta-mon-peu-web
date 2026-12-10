@@ -99,19 +99,21 @@ function journeyDay(value) {
   return Number.isInteger(day) && day >= 1 ? day : null;
 }
 
-function journeyDayElement(value) {
+function journeyDayElement(value, compact = false) {
   const day = journeyDay(value);
   if (day == null) return document.createTextNode("");
   const candidates = (stats.youtube?.videos || []).filter(video =>
     /^[A-Za-z0-9_-]{11}$/.test(video.id) && video.days?.includes(day));
   const chapter = candidates.length === 1 ? candidates[0] : null;
   const element = document.createElement(chapter ? "a" : "span");
-  element.textContent = `Dia ${number0.format(day)} del viatge`;
+  const label = `Dia ${number0.format(day)} del viatge`;
+  element.textContent = compact ? number0.format(day) : label;
   if (chapter) {
     element.href = `https://www.youtube.com/watch?v=${chapter.id}`;
     element.target = "_blank";
     element.rel = "noopener noreferrer";
     element.title = chapter.title;
+    if (compact) element.setAttribute("aria-label", label);
   }
   return element;
 }
@@ -147,17 +149,25 @@ function renderMilestones() {
   const speed = milestones.speed_max_5min;
   const altitude = milestones.altitude_max;
   const items = [
-    ["Etapa més llarga", `${number1.format(milestones.longest_stage.km)} km`, `${formatDate(milestones.longest_stage.date, true)} · ${milestones.longest_stage.country}`],
+    ["Etapa més llarga", `${number1.format(milestones.longest_stage.km)} km`, `${formatDate(milestones.longest_stage.date, true)} · ${milestones.longest_stage.country}`, milestones.longest_stage.date],
     ["Ratxa més llarga", `${milestones.longest_streak.days} dies`, `${formatDate(milestones.longest_streak.start, true)} — ${formatDate(milestones.longest_streak.end)}`],
-    ["Velocitat màxima", `${number1.format(speed.value)} km/h`, `finestra sostinguda de 5 min · ${formatDate(speed.date, true)} · ${speed.country}`],
-    ["Altitud màxima", `${number0.format(altitude.value)} m`, `${formatDate(altitude.date, true)} · ${altitude.country}`],
+    ["Velocitat màxima", `${number1.format(speed.value)} km/h`, `finestra sostinguda de 5 min · ${formatDate(speed.date, true)} · ${speed.country}`, speed.date],
+    ["Altitud màxima", `${number0.format(altitude.value)} m`, `${formatDate(altitude.date, true)} · ${altitude.country}`, altitude.date],
     ["Desnivell positiu", `≈${number0.format(milestones.elevation_gain_m)} m`, "estimació calculada a partir dels GPX"],
-    ["Dia amb més desnivell positiu", `≈${number0.format(milestones.elevation_gain_max_day.m)} m`, `${formatDate(milestones.elevation_gain_max_day.date)} · ${milestones.elevation_gain_max_day.countries.join(" · ")}`],
+    ["Dia amb més desnivell positiu", `≈${number0.format(milestones.elevation_gain_max_day.m)} m`, `${formatDate(milestones.elevation_gain_max_day.date)} · ${milestones.elevation_gain_max_day.countries.join(" · ")}`, milestones.elevation_gain_max_day.date],
     ["Pausa més llarga", `${milestones.longest_pause.days} dies`, `${formatDate(milestones.longest_pause.start, true)} — ${formatDate(milestones.longest_pause.end)}`],
     ["Ruta / línia recta", `${number2.format(summary.route_ratio)}×`, `${number0.format(summary.total_km)} vs. ${number0.format(summary.straight_km)} km`],
   ];
   const container = document.getElementById("milestone-grid");
-  container.replaceChildren(...items.map(([label, value, context]) => detailItem(label, value, context)));
+  container.replaceChildren(...items.map(([label, value, context, date]) => {
+    const item = detailItem(label, value, context);
+    if (date && journeyDay(date) != null) {
+      const line = item.querySelector("span");
+      line.className = "milestone-date";
+      line.append(document.createTextNode(" · "), journeyDayElement(date));
+    }
+    return item;
+  }));
 }
 
 function renderDistanceMilestones() {
@@ -179,7 +189,7 @@ function renderDistanceMilestones() {
       moment.append(zone);
     }
     const day = document.createElement("td");
-    day.textContent = number0.format(record.journey_day);
+    day.append(journeyDayElement(record.date, true));
     const position = document.createElement("td");
     if (Number.isFinite(record.lat) && Number.isFinite(record.lon)) {
       const link = document.createElement("a");

@@ -79,7 +79,9 @@ jobs:
         run: node scripts/test_worker.mjs
 
       - name: Comprova la correspondència dels capítols de YouTube
-        run: python scripts/test_youtube_chapters.py
+        run: |
+          python scripts/test_youtube_chapters.py
+          node scripts/test_journey_links.mjs
 
       - name: Recalcula les estadístiques dels GPX
         run: python scripts/update_data.py
