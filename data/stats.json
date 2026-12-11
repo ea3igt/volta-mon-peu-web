@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-10",
-    "updated_at": "2026-12-11T04:42:55+00:00",
+    "updated_at": "2026-12-11T20:33:55+00:00",
     "source_updated_at": "2026-12-10T12:46:39+00:00",
     "source_fingerprint": "2522e596521fa7ab",
     "current_territory": "Índia",
@@ -162923,7 +162923,7 @@
       "name": "Índia",
       "km": 56.4,
       "stages": 3,
-      "natural_days": 4,
+      "natural_days": 27,
       "average_speed_kmh": 11.7,
       "average_stage_km": 18.8,
       "elevation_gain_m": 200,
@@ -162985,7 +162985,7 @@
       "name": "Pakistan"
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-11-14",
       "name": "Índia"
     }
   ],
@@ -164080,6 +164080,13 @@
         "title": "Panda Express. Dia 268 de La Volta al Món a Peu",
         "days": [
           268
+        ]
+      },
+      {
+        "id": "AbrP_ENg4SI",
+        "title": "Pluja intensa i constant. Dia 376 de La Volta al Món a Peu",
+        "days": [
+          376
         ]
       },
       {
