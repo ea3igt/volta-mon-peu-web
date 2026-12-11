@@ -140,7 +140,7 @@ Per activar-ho, crea un repositori de GitHub amb aquests fitxers i, a **Settings
 - La temperatura màxima és la lectura del dispositiu; no s’interpreta com a temperatura ambiental.
 - Catalunya es manté sempre com un territori estadístic independent d’Espanya; els trams de Catalunya i de la resta d’Espanya no s’agrupen.
 - El títol de l'estat del viatge es genera a partir del territori del track més recent. Per als territoris coneguts mostra una forma catalana natural, com «Ara, al Tadjikistan»; si apareix un territori nou sense forma configurada, utilitza «Ubicació actual: …» perquè el contingut continuï actualitzant-se sense intervenció manual.
-- Les etapes per territori són els dies diferents amb almenys un track; els dies naturals són el període inclusiu entre el primer i l’últim dia amb track al territori.
+- Les etapes per territori són els dies diferents amb almenys un track; els dies naturals són el període inclusiu entre el primer i l’últim dia amb track al territori, excepte quan es coneix la data real d’un canvi de territori sense GPX. El vol del Pakistan a l’Índia del 14/11/2026 assigna aquest dia a l’Índia (i el 13/11 al Pakistan), sense afegir quilòmetres ni etapes. La data del canvi també s’aplica al gràfic d’eficiència aeròbica.
 - La distància mitjana per etapa de cada territori divideix els quilòmetres totals pel nombre de dies diferents amb almenys un track.
 - La velocitat mitjana de cada territori divideix la distància total pel temps dels trams en moviment, amb cadència registrada i sense salts GPS.
 - La velocitat màxima rebutja salts GPS i exigeix una finestra contínua d’almenys cinc minuts amb cadència registrada.
