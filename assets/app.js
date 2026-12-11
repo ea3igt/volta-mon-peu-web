@@ -537,22 +537,31 @@ function renderCumulative() {
 
 function renderMonthly() {
   const element = document.getElementById("monthly-chart");
-  const width = Math.max(300, Math.round(element.clientWidth));
+  const months = [...stats.months].sort((a, b) => a.key.localeCompare(b.key));
+  // Keep all months readable as the journey grows, including on narrow screens.
+  element.parentElement.style.overflowX = "auto";
+  element.style.minWidth = "0";
+  const width = Math.max(300, Math.round(element.clientWidth), 56 + months.length * 42);
+  element.style.minWidth = `${width}px`;
   const height = 310;
-  const margin = { top: 30, right: 10, bottom: 46, left: 46 };
+  const margin = { top: 30, right: 10, bottom: 56, left: 46 };
   const svg = d3.select(element).attr("viewBox", `0 0 ${width} ${height}`);
   svg.selectAll("*").remove();
-  const x = d3.scaleBand().domain(stats.months.map(item => item.label)).range([margin.left, width - margin.right]).padding(.27);
-  const y = d3.scaleLinear().domain([0, d3.max(stats.months, item => item.km) * 1.12]).nice().range([height - margin.bottom, margin.top]);
+  const labels = new Map(months.map(item => [item.key, item.label]));
+  const x = d3.scaleBand().domain(months.map(item => item.key)).range([margin.left, width - margin.right]).padding(.27);
+  const y = d3.scaleLinear().domain([0, (d3.max(months, item => item.km) || 1) * 1.12]).nice().range([height - margin.bottom, margin.top]);
   svg.append("g").attr("class", "grid").attr("transform", `translate(${margin.left},0)`)
     .call(d3.axisLeft(y).ticks(4).tickSize(-(width - margin.left - margin.right)).tickFormat(""));
-  svg.selectAll("rect.month-bar").data(stats.months).join("rect").attr("class", "month-bar")
-    .attr("x", item => x(item.label)).attr("y", item => y(item.km)).attr("width", x.bandwidth()).attr("height", item => y(0) - y(item.km));
-  svg.selectAll("text.month-value").data(stats.months).join("text").attr("class", "chart-label")
-    .attr("text-anchor", "middle").attr("x", item => x(item.label) + x.bandwidth() / 2).attr("y", item => y(item.km) - 7)
+  svg.selectAll("rect.month-bar").data(months, item => item.key).join("rect").attr("class", "month-bar")
+    .attr("x", item => x(item.key)).attr("y", item => y(item.km)).attr("width", x.bandwidth()).attr("height", item => y(0) - y(item.km))
+    .append("title").text(item => `${item.label} ${item.key.slice(0, 4)}: ${number0.format(item.km)} km`);
+  svg.selectAll("text.month-value").data(months, item => item.key).join("text").attr("class", "chart-label month-value")
+    .attr("text-anchor", "middle").attr("x", item => x(item.key) + x.bandwidth() / 2).attr("y", item => y(item.km) - 7)
     .text(item => number0.format(item.km));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - margin.bottom})`)
-    .call(d3.axisBottom(x).tickSize(0).tickPadding(10));
+  const monthAxis = svg.append("g").attr("class", "axis").attr("transform", `translate(0,${height - margin.bottom})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(10).tickFormat(key => labels.get(key)));
+  monthAxis.selectAll(".tick text").append("tspan")
+    .attr("x", 0).attr("dy", "1.2em").text(key => key.slice(0, 4));
   svg.append("g").attr("class", "axis").attr("transform", `translate(${margin.left},0)`)
     .call(d3.axisLeft(y).ticks(4));
 }
