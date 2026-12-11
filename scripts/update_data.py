@@ -767,6 +767,32 @@ def apply_known_territory_arrivals(territory_timeline: list[dict], countries: di
             break
 
 
+def moving_distance_and_seconds(points: list[dict]) -> tuple[float, float]:
+    """Distància (m) i temps (s) dels mateixos intervals vàlids en moviment."""
+    # Si el dispositiu no proporciona cadència útil, detectem el moviment pel GPS.
+    has_cadence = any(point.get("cad", 0) > 0 for point in points)
+    distance = seconds = 0.0
+    for previous, point in zip(points, points[1:]):
+        if point.get("segment_start") or not previous.get("time") or not point.get("time"):
+            continue
+        dt = (point["time"] - previous["time"]).total_seconds()
+        if not 0 < dt <= 60:
+            continue
+        metres = haversine((previous["lat"], previous["lon"]), (point["lat"], point["lon"]))
+        speed = metres / dt * 3.6
+        if speed > 12:
+            continue
+        cadence_available = has_cadence and ("cad" in previous or "cad" in point)
+        if cadence_available:
+            moving = max(previous.get("cad", 0), point.get("cad", 0)) > 0
+        else:
+            moving = speed >= 1.0
+        if moving:
+            distance += metres
+            seconds += dt
+    return distance, seconds
+
+
 def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: list[dict]) -> dict:
     rows = read_rows(source)
     ordered_rows = [
@@ -829,6 +855,7 @@ def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: 
                 "first": row["date"],
                 "last": row["date"],
                 "elevation_gain": 0.0,
+                "moving_distance_m": 0.0,
                 "moving_seconds": 0.0,
                 "map_points": [],
             }
@@ -872,11 +899,9 @@ def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: 
         if len(current_sequence) > 1:
             active_sequences.append(current_sequence)
 
-        country["moving_seconds"] += sum(
-            (point["time"] - previous["time"]).total_seconds()
-            for sequence in active_sequences
-            for previous, point in zip(sequence, sequence[1:])
-        )
+        moving_distance, moving_seconds = moving_distance_and_seconds(points)
+        country["moving_distance_m"] += moving_distance
+        country["moving_seconds"] += moving_seconds
 
         for sequence in active_sequences:
             cumulative = [0.0]
@@ -1044,7 +1069,7 @@ def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: 
             "km": round(values["km"], 1),
             "stages": len(values["track_days"]),
             "natural_days": (values["last"] - values["first"]).days + 1,
-            "average_speed_kmh": round(values["km"] / (values["moving_seconds"] / 3600), 1)
+            "average_speed_kmh": round(values["moving_distance_m"] / values["moving_seconds"] * 3.6, 1)
             if values["moving_seconds"] else None,
             "average_stage_km": round(values["km"] / len(values["track_days"]), 1),
             "elevation_gain_m": round(values["elevation_gain"] / 100) * 100,
