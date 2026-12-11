@@ -749,6 +749,24 @@ def cities_near_route(cities: list[dict], route_segments: list[list[list[float]]
     return sorted(result, key=lambda city: (city["min_scale"], -city["population"], city["name"]))
 
 
+def apply_known_territory_arrivals(territory_timeline: list[dict], countries: dict[str, dict]) -> None:
+    """Incorpora arribades confirmades que no tenen un GPX el mateix dia."""
+    # Enric va volar del Pakistan a l'Índia el 14/11/2026 (data confirmada manualment).
+    # Assignem el dia del trasllat a la destinació i no afegim km ni etapes.
+    arrival = date(2026, 11, 14)
+    india = countries.get("Índia")
+    pakistan = countries.get("Pakistan")
+    if not india or not pakistan or not pakistan["last"] < arrival <= india["first"]:
+        return
+    for previous, current in zip(territory_timeline, territory_timeline[1:]):
+        if previous["name"] == "Pakistan" and current["name"] == "Índia" and current["date"] == india["first"].isoformat():
+            current["date"] = arrival.isoformat()
+            india["first"] = arrival
+            # Dies sense track abans del vol, si n'hi hagués.
+            pakistan["last"] = arrival - timedelta(days=1)
+            break
+
+
 def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: list[dict]) -> dict:
     rows = read_rows(source)
     ordered_rows = [
@@ -1017,6 +1035,7 @@ def build_stats(source: Path, cache: dict, allow_network: bool, city_reference: 
             "countries": [name for name in country_order if name in elevation_gain_countries_by_date[gain_date]],
         }
 
+    apply_known_territory_arrivals(territory_timeline, countries)
     country_data = []
     for name, values in sorted(countries.items(), key=lambda item: item[1]["first"]):
         map_point = values["map_points"][len(values["map_points"]) // 2]
