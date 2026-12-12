@@ -83,19 +83,27 @@ jobs:
           python scripts/test_youtube_chapters.py
           node scripts/test_journey_links.mjs
 
-      - name: Recalcula les estadístiques dels GPX
-        run: python scripts/update_data.py
+      - name: Recalcula els GPX o renova només YouTube
+        env:
+          DISPATCH_ORIGIN: ${{ inputs.origen }}
+        shell: bash
+        run: |
+          if [[ "$DISPATCH_ORIGIN" == "cloudflare-youtube" ]]; then
+            python scripts/update_data.py --youtube-only
+          else
+            python scripts/update_data.py
+          fi
 
       - name: Desa les dades noves al repositori
         id: dades
         run: |
-          if git diff --quiet -- data/stats.json data/geocode-cache.json data/source-fingerprint.txt; then
+          git add data/stats.json data/geocode-cache.json data/source-fingerprint.txt data/youtube-video-ids.txt
+          if git diff --cached --quiet; then
             echo "No hi ha dades noves."
             echo "canvis=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/stats.json data/geocode-cache.json data/source-fingerprint.txt
             git commit -m "Actualitza les dades del viatge"
             git push
             echo "canvis=true" >> "$GITHUB_OUTPUT"
@@ -121,13 +129,18 @@ jobs:
             "$url" --output stats-publicat.json; then
             fingerprint_public="$(python -c 'import json; print(json.load(open("stats-publicat.json", encoding="utf-8"))["meta"]["source_fingerprint"])' 2>/dev/null || true)"
             if [[ "$fingerprint_public" =~ ^[0-9a-f]{16}$ ]] && \
-               [[ "$fingerprint_public" == "$fingerprint_repositori" ]]; then
+               [[ "$fingerprint_public" == "$fingerprint_repositori" ]] && \
+               cmp -s stats-publicat.json data/stats.json && \
+               curl --fail --silent --show-error --header "Cache-Control: no-cache" \
+                 "https://ea3igt.github.io/volta-mon-peu-web/data/youtube-video-ids.txt?comprovacio=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" --output youtube-publicat.txt && \
+               cmp -s youtube-publicat.txt data/youtube-video-ids.txt; then
               endarrerit=false
             fi
           fi
 
           echo "Fingerprint del repositori: $fingerprint_repositori"
           echo "Fingerprint publicat: ${fingerprint_public:-no disponible}"
+          rm -f stats-publicat.json youtube-publicat.txt
           echo "endarrerit=$endarrerit" >> "$GITHUB_OUTPUT"
 
           if [[ "$endarrerit" == "true" ]]; then
@@ -177,7 +190,7 @@ jobs:
         run: |
           if [[ "$DATA_CHANGES" == "true" ]] || \
              [[ "$SITE_OUTDATED" == "true" ]] || \
-             [[ "$EVENT_NAME" == "workflow_dispatch" && "$DISPATCH_ORIGIN" != "cloudflare" ]] || \
+             [[ "$EVENT_NAME" == "workflow_dispatch" && "$DISPATCH_ORIGIN" != "cloudflare" && "$DISPATCH_ORIGIN" != "cloudflare-youtube" ]] || \
              [[ "$EVENT_NAME" == "push" && "$PUSH_WEB_CHANGES" == "true" ]]; then
             echo "publica=true" >> "$GITHUB_OUTPUT"
           else

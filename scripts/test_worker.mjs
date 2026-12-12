@@ -7,7 +7,9 @@ const source = await readFile(new URL("../cloudflare/worker.js", import.meta.url
 const routes = "stage,date\n1,2026-10-24\n";
 const digest = Buffer.from(await webcrypto.subtle.digest("SHA-256", Buffer.from(routes))).toString("hex").slice(0, 16);
 
-async function run({ fingerprint = digest, manifest = routes, status = 200 } = {}) {
+const videoId = "abcdefghijk";
+const feed = `<feed><yt:channelId>UCDawX1bxeC4-hZiGnkqevbw</yt:channelId><entry><yt:videoId>${videoId}</yt:videoId></entry></feed>`;
+async function run({ fingerprint = digest, manifest = routes, status = 200, youtube = feed, known = videoId, feedStatus = 200, minute = 5 } = {}) {
   const requests = [];
   const logs = [];
   const context = vm.createContext({
@@ -17,15 +19,18 @@ async function run({ fingerprint = digest, manifest = routes, status = 200 } = {
       requests.push({ url, options });
       if (options?.method === "POST") return new Response(null, { status: 204 });
       if (url.includes("routes.csv")) return new Response(manifest);
+      if (url.includes("feeds/videos.xml")) return new Response(youtube, {status: feedStatus});
+      if (url.includes("youtube-video-ids.txt")) return new Response(known + "\n");
       assert.ok(url.includes("source-fingerprint.txt"), "Must never fetch stats.json");
       return new Response(fingerprint + "\n", { status });
     },
   });
   vm.runInContext(source.replace("export default", "globalThis.worker ="), context);
   let pending;
-  await context.worker.scheduled({ cron: "test" }, { GITHUB_TOKEN: "test-only" }, { waitUntil: promise => pending = promise });
+  await context.worker.scheduled({ cron: "test", scheduledTime: Date.UTC(2026, 11, 12, 12, minute) }, { GITHUB_TOKEN: "test-only" }, { waitUntil: promise => pending = promise });
   await pending;
-  return { requests, logs, dispatched: requests.some(request => request.options?.method === "POST") };
+  const dispatch = requests.find(request => request.options?.method === "POST");
+  return { requests, logs, dispatched: !!dispatch, origin: dispatch && JSON.parse(dispatch.options.body).inputs.origen };
 }
 
 assert.equal((await run()).dispatched, false, "Matching fingerprints must not dispatch");
@@ -34,4 +39,9 @@ assert.equal((await run({ fingerprint: "invalid" })).dispatched, true, "Invalid 
 assert.equal((await run({ status: 404 })).dispatched, true, "Missing file must dispatch safely");
 assert.equal((await run({ manifest: "x".repeat(200000) })).dispatched, true, "Oversized manifest must dispatch safely");
 assert.equal((await run({ fingerprint: "x".repeat(2000000) })).dispatched, true, "Oversized fingerprint must dispatch safely");
-console.log("6 comprovacions correctes: coincidència, canvi, fingerprint invàlid, fitxer absent i dos límits de mida.");
+assert.equal((await run({ known: "ABCDEFGHIJK" })).origin, "cloudflare-youtube", "New video without GPX must dispatch only YouTube");
+assert.equal((await run({ known: "ABCDEFGHIJK", fingerprint: "0".repeat(16) })).origin, "cloudflare", "GPX change takes precedence");
+assert.equal((await run({ feedStatus: 403 })).dispatched, false, "Feed failure does not dispatch at each poll");
+assert.equal((await run({ feedStatus: 403, minute: 15 })).origin, "cloudflare-youtube", "Feed failure has a half-hourly fallback");
+assert.equal((await run({ youtube: "<html>error</html>", minute: 45 })).origin, "cloudflare-youtube");
+console.log("11 comprovacions correctes: GPX, YouTube, preferència i reforç davant errors.");

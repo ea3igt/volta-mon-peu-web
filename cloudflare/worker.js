@@ -2,6 +2,10 @@ const ROUTES_URL =
   "https://raw.githubusercontent.com/Ercoman2/GPX-LVM/main/routes.csv";
 const FINGERPRINT_URL =
   "https://ea3igt.github.io/volta-mon-peu-web/data/source-fingerprint.txt";
+const YOUTUBE_FEED_URL =
+  "https://www.youtube.com/feeds/videos.xml?channel_id=UCDawX1bxeC4-hZiGnkqevbw";
+const YOUTUBE_IDS_URL =
+  "https://ea3igt.github.io/volta-mon-peu-web/data/youtube-video-ids.txt";
 const DISPATCH_URL =
   "https://api.github.com/repos/ea3igt/volta-mon-peu-web/actions/workflows/actualitza-i-publica.yml/dispatches";
 
@@ -81,7 +85,25 @@ async function compareSourceFingerprint() {
   };
 }
 
-async function dispatchWorkflow(env) {
+async function compareYouTube() {
+  const [feed, published] = await Promise.all([
+    fetchWithoutCache(YOUTUBE_FEED_URL),
+    fetchWithoutCache(YOUTUBE_IDS_URL),
+  ]);
+  if (!feed.ok || !published.ok) throw new Error(`YouTube HTTP ${feed.status}; catàleg HTTP ${published.status}`);
+  const [feedBytes, publishedBytes] = await Promise.all([
+    readBounded(feed, 128 * 1024), readBounded(published, 64 * 1024),
+  ]);
+  const xml = new TextDecoder().decode(feedBytes);
+  if (!xml.includes("<yt:channelId>UCDawX1bxeC4-hZiGnkqevbw</yt:channelId>")) throw new Error("Canal de YouTube no verificat.");
+  const ids = [...xml.matchAll(/<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/g)].map(match => match[1]);
+  if (!ids.length) throw new Error("Canal de YouTube sense vídeos verificables.");
+  const known = new Set(new TextDecoder().decode(publishedBytes).trim().split(/\s+/));
+  if (![...known].every(id => /^[A-Za-z0-9_-]{11}$/.test(id))) throw new Error("Catàleg publicat invàlid.");
+  return ids.some(id => !known.has(id));
+}
+
+async function dispatchWorkflow(env, origin = "cloudflare") {
   if (!env.GITHUB_TOKEN) {
     throw new Error("Falta configurar el secret GITHUB_TOKEN.");
   }
@@ -98,7 +120,7 @@ async function dispatchWorkflow(env) {
     body: JSON.stringify({
       ref: "main",
       inputs: {
-        origen: "cloudflare",
+        origen: origin,
       },
     }),
   });
@@ -114,7 +136,7 @@ async function dispatchWorkflow(env) {
   });
 }
 
-async function runScheduled(env, cron) {
+async function runScheduled(env, cron, scheduledTime) {
   console.info({ message: "Comprovació programada iniciada.", cron });
 
   let comparison;
@@ -128,6 +150,21 @@ async function runScheduled(env, cron) {
   }
 
   if (comparison && !comparison.changed) {
+    let youtubeChanged = false;
+    try {
+      youtubeChanged = await compareYouTube();
+    } catch (error) {
+      // If the public feed is blocked, retry the catalogue every 30 minutes,
+      // not every 10 minutes; the GPX trigger remains fully independent.
+      const minute = new Date(scheduledTime).getUTCMinutes();
+      youtubeChanged = minute === 15 || minute === 45;
+      console.warn({ message: "Feed de YouTube no disponible; comprovació de reforç.", error: String(error), youtubeChanged });
+    }
+    if (youtubeChanged) {
+      console.info({ message: "Comprovació independent de YouTube necessària." });
+      await dispatchWorkflow(env, "cloudflare-youtube");
+      return;
+    }
     console.info({
       message: "No hi ha dades noves; no s'inicia GitHub.",
       fingerprint: comparison.currentFingerprint,
@@ -159,6 +196,6 @@ export default {
   },
 
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(runScheduled(env, controller.cron));
+    ctx.waitUntil(runScheduled(env, controller.cron, controller.scheduledTime));
   },
 };

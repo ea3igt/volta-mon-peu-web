@@ -7,9 +7,11 @@ import re
 import time
 import unicodedata
 import urllib.request
+import xml.etree.ElementTree as ET
 
 CHANNEL_ID = "UCDawX1bxeC4-hZiGnkqevbw"
 CHANNEL_URL = "https://www.youtube.com/@EnricAdventures"
+FEED_URL = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_PAGES = 20
 MAX_SECONDS = 90
@@ -99,7 +101,21 @@ def read_public(url: str, body: dict | None = None) -> str:
     return payload.decode("utf-8")
 
 
-def update_catalog(previous: dict | None = None) -> dict:
+def feed_videos(xml: str) -> list[dict]:
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+    root = ET.fromstring(xml)
+    if root.findtext("yt:channelId", namespaces=ns) != CHANNEL_ID:
+        raise ValueError("El feed no correspon al canal verificat")
+    videos = []
+    for entry in root.findall("a:entry", ns):
+        video_id = entry.findtext("yt:videoId", namespaces=ns) or ""
+        title = entry.findtext("a:title", namespaces=ns) or ""
+        if entry.findtext("yt:channelId", namespaces=ns) == CHANNEL_ID and re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id) and title.strip():
+            videos.append({"id": video_id, "title": title.strip(), "days": chapter_days(title)})
+    return videos
+
+
+def update_catalog(previous: dict | None = None, *, include_feed: bool = False) -> dict:
     # A failed refresh must never erase a verified historical chapter index.
     previous = previous if previous and previous.get("channel_id") == CHANNEL_ID else {}
     cached = {v["id"]: v for v in previous.get("videos", [])}
@@ -141,6 +157,13 @@ def update_catalog(previous: dict | None = None) -> dict:
             raise ValueError("Límit de pàgines del catàleg de YouTube")
     except Exception as error:
         print(f"Avís de YouTube: {error}; es conserva el catàleg verificat disponible.")
+    if include_feed:
+        try:
+            for video in feed_videos(read_public(FEED_URL)):
+                # The videos page remains authoritative for titles it returned.
+                discovered.setdefault(video["id"], video)
+        except Exception as error:
+            print(f"Avís del feed de YouTube: {error}; es conserva el catàleg verificat.")
     cached.update(discovered)
     # Only public IDs/titles are persisted, never page tokens or visitor data.
     return {

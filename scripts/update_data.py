@@ -1171,6 +1171,7 @@ def main() -> None:
     parser.add_argument("--source", type=Path, help="Carpeta local del repositori GPX-LVM")
     parser.add_argument("--no-geocode", action="store_true", help="No consulta nous topònims")
     parser.add_argument("--no-youtube", action="store_true", help="Conserva el catàleg de YouTube sense consultar-lo")
+    parser.add_argument("--youtube-only", action="store_true", help="Renova només el catàleg de YouTube sense descarregar GPX")
     args = parser.parse_args()
 
     project = Path(__file__).resolve().parents[1]
@@ -1178,6 +1179,21 @@ def main() -> None:
     cities_path = project / "data" / "major-cities.json"
     output_path = project / "data" / "stats.json"
     previous_stats = json.loads(output_path.read_text(encoding="utf-8")) if output_path.exists() else {}
+    def write_video_ids(stats):
+        ids = sorted({video["id"] for video in stats.get("youtube", {}).get("videos", [])})
+        (project / "data" / "youtube-video-ids.txt").write_text("\n".join(ids) + "\n", encoding="utf-8")
+
+    if args.youtube_only:
+        if not previous_stats or args.no_youtube:
+            parser.error("--youtube-only requereix dades existents i una consulta de YouTube")
+        catalog = update_catalog(previous_stats.get("youtube"), include_feed=True)
+        if catalog != previous_stats.get("youtube"):
+            previous_stats["youtube"] = catalog
+            previous_stats["meta"]["updated_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+            output_path.write_text(json.dumps(previous_stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_video_ids(previous_stats)
+        print("Catàleg de YouTube comprovat; dades GPX intactes.")
+        return
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     city_reference = json.loads(cities_path.read_text(encoding="utf-8"))["cities"]
     temporary = None
@@ -1190,7 +1206,7 @@ def main() -> None:
         if args.no_youtube:
             stats["youtube"] = previous_stats.get("youtube", {})
         else:
-            stats["youtube"] = update_catalog(previous_stats.get("youtube"))
+            stats["youtube"] = update_catalog(previous_stats.get("youtube"), include_feed=True)
 
         # `updated_at` descriu l'última actualització real de les dades, no cada
         # intent de comprovació. Si tot el contingut calculat és idèntic al que
@@ -1205,6 +1221,7 @@ def main() -> None:
                 stats["meta"]["updated_at"] = previous_stats.get("meta", {}).get("updated_at")
 
         output_path.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_video_ids(stats)
         (project / "data" / "source-fingerprint.txt").write_text(
             stats["meta"]["source_fingerprint"] + "\n", encoding="utf-8"
         )
