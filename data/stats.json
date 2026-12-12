@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-11",
-    "updated_at": "2026-12-12T21:00:04+00:00",
+    "updated_at": "2026-12-12T21:03:47+00:00",
     "source_updated_at": "2026-12-11T12:06:48+00:00",
     "source_fingerprint": "4a2050c59effe518",
     "current_territory": "Índia",
@@ -165371,6 +165371,13 @@
         "title": "Un altre dia de gossos. Dia 377 de La Volta al Món a Peu",
         "days": [
           377
+        ]
+      },
+      {
+        "id": "ag4H21rZlDM",
+        "title": "DIRECTE des de la Índia. Dia 354 de La Volta al Món a Peu",
+        "days": [
+          354
         ]
       },
       {
