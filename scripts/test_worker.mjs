@@ -8,7 +8,8 @@ const routes = "stage,date\n1,2026-10-24\n";
 const digest = Buffer.from(await webcrypto.subtle.digest("SHA-256", Buffer.from(routes))).toString("hex").slice(0, 16);
 
 const videoId = "abcdefghijk";
-const feed = `<feed><yt:channelId>UCDawX1bxeC4-hZiGnkqevbw</yt:channelId><entry><yt:videoId>${videoId}</yt:videoId></entry></feed>`;
+const channelId = "UCDawX1bxeC4-hZiGnkqevbw";
+const feed = `<feed><yt:channelId>${channelId.slice(2)}</yt:channelId><entry><yt:videoId>${videoId}</yt:videoId><yt:channelId>${channelId}</yt:channelId></entry></feed>`;
 async function run({ fingerprint = digest, manifest = routes, status = 200, youtube = feed, known = videoId, feedStatus = 200, minute = 5 } = {}) {
   const requests = [];
   const logs = [];
@@ -44,4 +45,7 @@ assert.equal((await run({ known: "ABCDEFGHIJK", fingerprint: "0".repeat(16) })).
 assert.equal((await run({ feedStatus: 403 })).dispatched, false, "Feed failure does not dispatch at each poll");
 assert.equal((await run({ feedStatus: 403, minute: 15 })).origin, "cloudflare-youtube", "Feed failure has a half-hourly fallback");
 assert.equal((await run({ youtube: "<html>error</html>", minute: 45 })).origin, "cloudflare-youtube");
-console.log("11 comprovacions correctes: GPX, YouTube, preferència i reforç davant errors.");
+assert.equal((await run({ youtube: feed.replace(channelId.slice(2), "unrelated"), known: "ABCDEFGHIJK" })).dispatched, false, "A matching entry cannot validate a mismatched feed header");
+const foreignEntry = "<entry><yt:videoId>ABCDEFGHIJK</yt:videoId><yt:channelId>unrelated</yt:channelId></entry>";
+assert.equal((await run({ youtube: feed.replace("</feed>", foreignEntry + "</feed>") })).dispatched, false, "Foreign entries must not dispatch");
+console.log("13 comprovacions correctes: GPX, YouTube, preferència i reforç davant errors.");

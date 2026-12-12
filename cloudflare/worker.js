@@ -2,8 +2,9 @@ const ROUTES_URL =
   "https://raw.githubusercontent.com/Ercoman2/GPX-LVM/main/routes.csv";
 const FINGERPRINT_URL =
   "https://ea3igt.github.io/volta-mon-peu-web/data/source-fingerprint.txt";
+const YOUTUBE_CHANNEL_ID = "UCDawX1bxeC4-hZiGnkqevbw";
 const YOUTUBE_FEED_URL =
-  "https://www.youtube.com/feeds/videos.xml?channel_id=UCDawX1bxeC4-hZiGnkqevbw";
+  `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
 const YOUTUBE_IDS_URL =
   "https://ea3igt.github.io/volta-mon-peu-web/data/youtube-video-ids.txt";
 const DISPATCH_URL =
@@ -95,8 +96,19 @@ async function compareYouTube() {
     readBounded(feed, 128 * 1024), readBounded(published, 64 * 1024),
   ]);
   const xml = new TextDecoder().decode(feedBytes);
-  if (!xml.includes("<yt:channelId>UCDawX1bxeC4-hZiGnkqevbw</yt:channelId>")) throw new Error("Canal de YouTube no verificat.");
-  const ids = [...xml.matchAll(/<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/g)].map(match => match[1]);
+  const entries = [...xml.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/g)];
+  if (!entries.length) throw new Error("Canal de YouTube sense vídeos verificables.");
+  const header = xml.slice(0, entries[0].index);
+  const channelTag = id => `<yt:channelId>${id}</yt:channelId>`;
+  // The Atom feed header can omit UC, while its video entries use the full ID.
+  if (!header.includes(channelTag(YOUTUBE_CHANNEL_ID.slice(2))) && !header.includes(channelTag(YOUTUBE_CHANNEL_ID))) {
+    throw new Error("Canal de YouTube no verificat.");
+  }
+  const ids = [];
+  for (const [, entry] of entries) {
+    const video = entry.match(/<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/);
+    if (video && entry.includes(channelTag(YOUTUBE_CHANNEL_ID))) ids.push(video[1]);
+  }
   if (!ids.length) throw new Error("Canal de YouTube sense vídeos verificables.");
   const known = new Set(new TextDecoder().decode(publishedBytes).trim().split(/\s+/));
   if (![...known].every(id => /^[A-Za-z0-9_-]{11}$/.test(id))) throw new Error("Catàleg publicat invàlid.");

@@ -37,11 +37,13 @@ class YoutubeChaptersTest(unittest.TestCase):
 
     def test_feed_validates_channel_and_resolves_new_day(self):
         xml = f'''<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
-        <yt:channelId>{CHANNEL_ID}</yt:channelId><entry><yt:channelId>{CHANNEL_ID}</yt:channelId>
+        <yt:channelId>{CHANNEL_ID[2:]}</yt:channelId><entry><yt:channelId>{CHANNEL_ID}</yt:channelId>
         <yt:videoId>abcdefghijk</yt:videoId><title>Dia 377 de La Volta al Món a Peu</title></entry></feed>'''
         self.assertEqual(feed_videos(xml)[0]["days"], [377])
+        self.assertEqual(feed_videos(xml.replace(CHANNEL_ID[2:], CHANNEL_ID, 1))[0]["days"], [377])
         with self.assertRaises(ValueError):
-            feed_videos(xml.replace(CHANNEL_ID, "wrong"))
+            feed_videos(xml.replace(CHANNEL_ID[2:], "wrong", 1))
+        self.assertEqual(feed_videos(xml.replace(CHANNEL_ID, "wrong")), [])
 
     def test_exact_day_not_substring(self):
         self.assertEqual(chapter_days("Curling Bisiac. Dia 63 de La Volta al Món a Peu"), [63])

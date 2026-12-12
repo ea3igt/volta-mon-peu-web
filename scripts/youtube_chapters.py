@@ -104,7 +104,8 @@ def read_public(url: str, body: dict | None = None) -> str:
 def feed_videos(xml: str) -> list[dict]:
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     root = ET.fromstring(xml)
-    if root.findtext("yt:channelId", namespaces=ns) != CHANNEL_ID:
+    # YouTube's Atom feed header can omit UC, while its entries use the full ID.
+    if root.findtext("yt:channelId", namespaces=ns) not in (CHANNEL_ID, CHANNEL_ID[2:]):
         raise ValueError("El feed no correspon al canal verificat")
     videos = []
     for entry in root.findall("a:entry", ns):
