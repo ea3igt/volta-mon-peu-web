@@ -443,7 +443,7 @@ h3 {
 
 .chart-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -695,10 +695,6 @@ h3 {
   border-radius: .75rem;
   color: #742727;
   background: #f9e5e5;
-}
-
-@media (max-width: 860px) {
-  .chart-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 700px) {
