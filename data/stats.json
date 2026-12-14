@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-13",
-    "updated_at": "2026-12-14T07:16:24+00:00",
+    "updated_at": "2026-12-14T15:05:34+00:00",
     "source_updated_at": "2026-12-13T12:01:54+00:00",
     "source_fingerprint": "f26c7d5f8a0c3dd8",
     "current_territory": "Índia",
@@ -166757,6 +166757,13 @@
         "title": "Estic malalt. Dia 260 de La Volta al Món a Peu",
         "days": [
           260
+        ]
+      },
+      {
+        "id": "bt5NFjxe2hU",
+        "title": "Ese portuguès. Dia 379 de la Volta al Món a Peu",
+        "days": [
+          379
         ]
       },
       {
