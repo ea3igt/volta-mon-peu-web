@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-14",
-    "updated_at": "2026-12-15T03:16:05+00:00",
+    "updated_at": "2026-12-15T15:15:26+00:00",
     "source_updated_at": "2026-12-14T12:18:02+00:00",
     "source_fingerprint": "e1e0510d6ee8bfbb",
     "current_territory": "Índia",
@@ -167868,6 +167868,13 @@
         "title": "La religió dels albanesos és l'albanisme. Dia 109 de La Volta al Món a Peu",
         "days": [
           109
+        ]
+      },
+      {
+        "id": "oathbWEOifQ",
+        "title": "Provant street food a la Índia. Dia 380 de la Volta al Món a Peu",
+        "days": [
+          380
         ]
       },
       {
