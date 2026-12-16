@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-15",
-    "updated_at": "2026-12-16T07:56:20+00:00",
+    "updated_at": "2026-12-16T15:05:43+00:00",
     "source_updated_at": "2026-12-15T12:05:13+00:00",
     "source_fingerprint": "563c60fc20058010",
     "current_territory": "Índia",
@@ -167145,6 +167145,13 @@
         "id": "4bcltrMcaxU",
         "title": "La capital més sorprenent del món",
         "days": []
+      },
+      {
+        "id": "4g8izK_DsH8",
+        "title": "Última marató al Punjab. Dia 381 de la Volta al Món a Peu",
+        "days": [
+          381
+        ]
       },
       {
         "id": "4jYxQW1Vlxo",
