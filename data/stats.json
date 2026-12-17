@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-16",
-    "updated_at": "2026-12-17T03:16:26+00:00",
+    "updated_at": "2026-12-17T15:15:29+00:00",
     "source_updated_at": "2026-12-16T11:46:34+00:00",
     "source_fingerprint": "f2e85ecfd1eb2fc9",
     "current_territory": "Índia",
@@ -168868,6 +168868,13 @@
         "title": "Una frontera de bojos. Dia 221 de La Volta al Món a Peu",
         "days": [
           221
+        ]
+      },
+      {
+        "id": "i_GtcDzLOTo",
+        "title": "1er intent d'acampada a la Índia. Dia 382 de la Volta al Món a Peu",
+        "days": [
+          382
         ]
       },
       {
