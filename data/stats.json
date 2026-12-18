@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-17",
-    "updated_at": "2026-12-18T05:46:28+00:00",
+    "updated_at": "2026-12-18T15:05:37+00:00",
     "source_updated_at": "2026-12-17T11:06:13+00:00",
     "source_fingerprint": "c41f0a9c2d78d6d8",
     "current_territory": "Índia",
@@ -168569,6 +168569,13 @@
         "title": "Els Túnels de la Vida. Dia 264 de La Volta al Món a Peu",
         "days": [
           264
+        ]
+      },
+      {
+        "id": "L3vv1sG677U",
+        "title": "L'entrada als Himalaies. Dia 383 de la Volta al Món a Peu",
+        "days": [
+          383
         ]
       },
       {
