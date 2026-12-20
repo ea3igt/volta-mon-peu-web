@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-19",
-    "updated_at": "2026-12-20T07:56:47+00:00",
+    "updated_at": "2026-12-20T15:05:35+00:00",
     "source_updated_at": "2026-12-19T13:04:43+00:00",
     "source_fingerprint": "45f3e3cc99bda6aa",
     "current_territory": "Índia",
@@ -170769,6 +170769,13 @@
         "title": "Etapa Reina de Tadjikistan. Dia 281 de La Volta al Món a Peu",
         "days": [
           281
+        ]
+      },
+      {
+        "id": "qG3BGsDL3T4",
+        "title": "Primer ETAPÓN pels Himalaies. Dia 385 de la Volta al Món a Peu",
+        "days": [
+          385
         ]
       },
       {
