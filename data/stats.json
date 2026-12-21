@@ -3,24 +3,24 @@
     "title": "La volta al món a peu",
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
-    "data_as_of": "2026-12-19",
-    "updated_at": "2026-12-20T15:05:35+00:00",
-    "source_updated_at": "2026-12-19T13:04:43+00:00",
-    "source_fingerprint": "45f3e3cc99bda6aa",
+    "data_as_of": "2026-12-20",
+    "updated_at": "2026-12-21T04:26:23+00:00",
+    "source_updated_at": "2026-12-20T12:02:24+00:00",
+    "source_fingerprint": "54510ff797d97053",
     "current_territory": "Índia",
     "journey_start_date": "2025-11-30"
   },
   "summary": {
-    "total_km": 8954.8,
-    "walking_days": 270,
-    "natural_days": 385,
-    "walking_average_km": 33.2,
-    "natural_average_km": 23.3,
-    "tracks": 281,
+    "total_km": 8971.8,
+    "walking_days": 271,
+    "natural_days": 386,
+    "walking_average_km": 33.1,
+    "natural_average_km": 23.2,
+    "tracks": 282,
     "territories": 14,
     "first_date": "2025-11-30",
-    "last_date": "2026-12-19",
-    "straight_km": 6613.7,
+    "last_date": "2026-12-20",
+    "straight_km": 6621.6,
     "route_ratio": 1.35
   },
   "route": [
@@ -3407,6 +3407,10 @@
     [
       77.16711,
       31.10779
+    ],
+    [
+      77.26191,
+      31.10273
     ]
   ],
   "route_segments": [
@@ -6848,6 +6852,10 @@
       [
         77.16711,
         31.10779
+      ],
+      [
+        77.26191,
+        31.10273
       ]
     ]
   ],
@@ -165190,6 +165198,250 @@
       [
         77.16711,
         31.10779
+      ],
+      [
+        77.16638,
+        31.10608
+      ],
+      [
+        77.1685,
+        31.10622
+      ],
+      [
+        77.17058,
+        31.10566
+      ],
+      [
+        77.1726,
+        31.10514
+      ],
+      [
+        77.17467,
+        31.10469
+      ],
+      [
+        77.17652,
+        31.10379
+      ],
+      [
+        77.17769,
+        31.10227
+      ],
+      [
+        77.17649,
+        31.10073
+      ],
+      [
+        77.1777,
+        31.10222
+      ],
+      [
+        77.17646,
+        31.1037
+      ],
+      [
+        77.17678,
+        31.1055
+      ],
+      [
+        77.17851,
+        31.10656
+      ],
+      [
+        77.18065,
+        31.10645
+      ],
+      [
+        77.18266,
+        31.10591
+      ],
+      [
+        77.18456,
+        31.10507
+      ],
+      [
+        77.18661,
+        31.10469
+      ],
+      [
+        77.18797,
+        31.10609
+      ],
+      [
+        77.18976,
+        31.10513
+      ],
+      [
+        77.19135,
+        31.10395
+      ],
+      [
+        77.19353,
+        31.10381
+      ],
+      [
+        77.19564,
+        31.1037
+      ],
+      [
+        77.19741,
+        31.10269
+      ],
+      [
+        77.19944,
+        31.10318
+      ],
+      [
+        77.20251,
+        31.10363
+      ],
+      [
+        77.20413,
+        31.10479
+      ],
+      [
+        77.20605,
+        31.10554
+      ],
+      [
+        77.20822,
+        31.10561
+      ],
+      [
+        77.2095,
+        31.10711
+      ],
+      [
+        77.21161,
+        31.10766
+      ],
+      [
+        77.21348,
+        31.1085
+      ],
+      [
+        77.21537,
+        31.10936
+      ],
+      [
+        77.21709,
+        31.11047
+      ],
+      [
+        77.2189,
+        31.11142
+      ],
+      [
+        77.22041,
+        31.11267
+      ],
+      [
+        77.22229,
+        31.11359
+      ],
+      [
+        77.22371,
+        31.11493
+      ],
+      [
+        77.22575,
+        31.11555
+      ],
+      [
+        77.22691,
+        31.11708
+      ],
+      [
+        77.22831,
+        31.11847
+      ],
+      [
+        77.23029,
+        31.1191
+      ],
+      [
+        77.23241,
+        31.11892
+      ],
+      [
+        77.2345,
+        31.11922
+      ],
+      [
+        77.23663,
+        31.11947
+      ],
+      [
+        77.23822,
+        31.1183
+      ],
+      [
+        77.24014,
+        31.11753
+      ],
+      [
+        77.24218,
+        31.1171
+      ],
+      [
+        77.2437,
+        31.11578
+      ],
+      [
+        77.24576,
+        31.11539
+      ],
+      [
+        77.24788,
+        31.11528
+      ],
+      [
+        77.24895,
+        31.11373
+      ],
+      [
+        77.2492,
+        31.11191
+      ],
+      [
+        77.25129,
+        31.11134
+      ],
+      [
+        77.25206,
+        31.10967
+      ],
+      [
+        77.25244,
+        31.10789
+      ],
+      [
+        77.25441,
+        31.10724
+      ],
+      [
+        77.25656,
+        31.10714
+      ],
+      [
+        77.25704,
+        31.10534
+      ],
+      [
+        77.25847,
+        31.10402
+      ],
+      [
+        77.26002,
+        31.10523
+      ],
+      [
+        77.26109,
+        31.10364
+      ],
+      [
+        77.26191,
+        31.10273
       ]
     ]
   ],
@@ -167914,6 +168166,11 @@
       "date": "2026-12-19",
       "km": 40.86,
       "cumulative": 8954.84
+    },
+    {
+      "date": "2026-12-20",
+      "km": 16.97,
+      "cumulative": 8971.8
     }
   ],
   "distance_milestones": [
@@ -168168,14 +168425,14 @@
     },
     {
       "name": "Índia",
-      "km": 340.7,
-      "stages": 12,
-      "natural_days": 36,
+      "km": 357.7,
+      "stages": 13,
+      "natural_days": 37,
       "average_speed_kmh": 5.0,
-      "average_stage_km": 28.4,
-      "elevation_gain_m": 4000,
-      "map_lon": 75.9871,
-      "map_lat": 31.18625
+      "average_stage_km": 27.5,
+      "elevation_gain_m": 4600,
+      "map_lon": 76.04577,
+      "map_lat": 31.16359
     }
   ],
   "territory_timeline": [
@@ -168331,9 +168588,9 @@
     {
       "key": "2026-12",
       "label": "des.",
-      "km": 340.7,
-      "days": 12,
-      "average": 28.4
+      "km": 357.7,
+      "days": 13,
+      "average": 27.5
     }
   ],
   "geographic_extremes": {
@@ -168358,14 +168615,14 @@
       "local_time": "2026-12-15T12:05:13+00:00"
     },
     "east": {
-      "date": "2026-12-19",
-      "time_utc": "2026-12-19T12:55:49+00:00",
-      "lat": 31.10736,
-      "lon": 77.167275,
+      "date": "2026-12-20",
+      "time_utc": "2026-12-20T12:01:24+00:00",
+      "lat": 31.102206,
+      "lon": 77.261953,
       "country": "Índia",
-      "file": "2026-12-19T022307Z.gpx",
-      "place": "Gulcha · Himachal Pradesh · Índia",
-      "local_time": "2026-12-19T12:55:49+00:00"
+      "file": "2026-12-20T053535Z.gpx",
+      "place": "Koni · Himachal Pradesh · Índia",
+      "local_time": "2026-12-20T12:01:24+00:00"
     },
     "west": {
       "date": "2025-11-30",
@@ -168441,12 +168698,12 @@
       "adjusted_heart_rate_bpm": 105.2
     },
     "current": {
-      "date": "2026-12-19",
-      "period_start": "2026-11-22",
-      "index": 96.8,
-      "adjusted_heart_rate_bpm": 108.6,
-      "windows": 360,
-      "hours": 30.0
+      "date": "2026-12-20",
+      "period_start": "2026-11-23",
+      "index": 96.9,
+      "adjusted_heart_rate_bpm": 108.5,
+      "windows": 369,
+      "hours": 30.8
     },
     "series": [
       {
@@ -168630,32 +168887,32 @@
         "period_start": "2026-05-04",
         "index": 103.4,
         "adjusted_heart_rate_bpm": 101.7,
-        "windows": 429,
-        "hours": 35.8
+        "windows": 428,
+        "hours": 35.7
       },
       {
         "date": "2026-06-07",
         "period_start": "2026-05-11",
         "index": 102.2,
         "adjusted_heart_rate_bpm": 102.9,
-        "windows": 598,
+        "windows": 597,
         "hours": 49.8
       },
       {
         "date": "2026-06-14",
         "period_start": "2026-05-18",
-        "index": 103.5,
+        "index": 103.6,
         "adjusted_heart_rate_bpm": 101.6,
-        "windows": 892,
-        "hours": 74.3
+        "windows": 891,
+        "hours": 74.2
       },
       {
         "date": "2026-06-21",
         "period_start": "2026-05-25",
         "index": 104.6,
         "adjusted_heart_rate_bpm": 100.5,
-        "windows": 1255,
-        "hours": 104.6
+        "windows": 1254,
+        "hours": 104.5
       },
       {
         "date": "2026-06-28",
@@ -168757,7 +169014,7 @@
         "date": "2026-09-20",
         "period_start": "2026-08-24",
         "index": 106.4,
-        "adjusted_heart_rate_bpm": 98.9,
+        "adjusted_heart_rate_bpm": 98.8,
         "windows": 1218,
         "hours": 101.5
       },
@@ -168788,7 +169045,7 @@
       {
         "date": "2026-10-18",
         "period_start": "2026-09-21",
-        "index": 102.8,
+        "index": 102.9,
         "adjusted_heart_rate_bpm": 102.3,
         "windows": 449,
         "hours": 37.4
@@ -168858,17 +169115,17 @@
         "hours": 11.8
       },
       {
-        "date": "2026-12-19",
-        "period_start": "2026-11-22",
-        "index": 96.8,
-        "adjusted_heart_rate_bpm": 108.6,
-        "windows": 360,
-        "hours": 30.0
+        "date": "2026-12-20",
+        "period_start": "2026-11-23",
+        "index": 96.9,
+        "adjusted_heart_rate_bpm": 108.5,
+        "windows": 369,
+        "hours": 30.8
       }
     ],
     "coverage": {
-      "valid_windows": 10545,
-      "valid_hours": 878.8
+      "valid_windows": 10553,
+      "valid_hours": 879.4
     },
     "reference": {
       "metabolic_power_w_kg": 3.68,
@@ -168909,7 +169166,7 @@
       "place": "Gorno-Badakhshan Autonomous Region · Tadjikistan",
       "local_time": "2026-09-14T09:26:48+00:00"
     },
-    "elevation_gain_m": 118000,
+    "elevation_gain_m": 118600,
     "elevation_gain_max_day": {
       "date": "2026-07-23",
       "m": 1800,
@@ -168930,9 +169187,9 @@
     }
   },
   "digital_trace": {
-    "gps_points": 1403947,
-    "sampled_hours": 2281,
-    "typical_interval_seconds": 5.13,
+    "gps_points": 1408233,
+    "sampled_hours": 2286,
+    "typical_interval_seconds": 5.12,
     "continuous_gap_limit_seconds": 3600
   },
   "youtube": {
