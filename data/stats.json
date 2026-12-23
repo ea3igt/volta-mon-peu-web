@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-22",
-    "updated_at": "2026-12-23T04:56:19+00:00",
+    "updated_at": "2026-12-23T15:15:39+00:00",
     "source_updated_at": "2026-12-22T11:26:20+00:00",
     "source_fingerprint": "117ca0fa7c09a432",
     "current_territory": "Índia",
@@ -171054,7 +171054,7 @@
       },
       {
         "id": "HrVV-KeKyIE",
-        "title": "SERPS a l'Índia, m'he de preocupar?. Dia 387 de la Volta al Món a Peu",
+        "title": "SERPS a l'Índia, m'he de preocupar? Dia 387 de la Volta al Món a Peu",
         "days": [
           387
         ]
@@ -172312,6 +172312,13 @@
         "title": "El mar ho canvia tot. Dia 207 de La Volta al Món a Peu",
         "days": [
           207
+        ]
+      },
+      {
+        "id": "uAzyUCwXs_g",
+        "title": "Desconegut em convida a casa seva. Dia 388 de la Volta al Món a Peu",
+        "days": [
+          388
         ]
       },
       {
