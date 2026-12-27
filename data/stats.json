@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-26",
-    "updated_at": "2026-12-27T03:56:25+00:00",
+    "updated_at": "2026-12-27T11:15:38+00:00",
     "source_updated_at": "2026-12-26T11:24:20+00:00",
     "source_fingerprint": "db9c07c4df85d123",
     "current_territory": "Índia",
@@ -173239,6 +173239,13 @@
         "id": "l71XF_GUN8Y",
         "title": "Torno a Vallcebre, trobo una altra mina de Rovellons? | Bolets 2025",
         "days": []
+      },
+      {
+        "id": "lHHZrAFZMXg",
+        "title": "Convidat d'honor. Dia 392 de la Volta al Món a Peu",
+        "days": [
+          392
+        ]
       },
       {
         "id": "lcgo6RQjJcQ",
