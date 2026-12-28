@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-28",
-    "updated_at": "2026-12-28T14:06:15+00:00",
+    "updated_at": "2026-12-28T15:05:50+00:00",
     "source_updated_at": "2026-12-28T11:41:00+00:00",
     "source_fingerprint": "aa405727395d8e6c",
     "current_territory": "Índia",
@@ -174539,6 +174539,13 @@
         "days": [
           67,
           68
+        ]
+      },
+      {
+        "id": "rWo8JCTcrNM",
+        "title": "No m'esperava que l'Índia fos així. Dia 393 de la Volta al Món a Peu",
+        "days": [
+          393
         ]
       },
       {
