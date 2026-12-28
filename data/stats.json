@@ -4,9 +4,9 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-28",
-    "updated_at": "2026-12-28T15:05:50+00:00",
+    "updated_at": "2026-12-28T16:56:05+00:00",
     "source_updated_at": "2026-12-28T11:41:00+00:00",
-    "source_fingerprint": "aa405727395d8e6c",
+    "source_fingerprint": "f27b0fb2d7a4d1c0",
     "current_territory": "Índia",
     "journey_start_date": "2025-11-30"
   },
@@ -171805,7 +171805,7 @@
       "map_lat": 42.13194
     },
     {
-      "name": "Oʻzbekiston",
+      "name": "Uzbekistan",
       "km": 77.5,
       "stages": 2,
       "natural_days": 2,
@@ -171899,7 +171899,7 @@
     },
     {
       "date": "2026-08-07",
-      "name": "Oʻzbekiston"
+      "name": "Uzbekistan"
     },
     {
       "date": "2026-08-09",
