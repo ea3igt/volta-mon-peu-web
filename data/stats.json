@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-28",
-    "updated_at": "2026-12-29T15:15:33+00:00",
+    "updated_at": "2026-12-30T15:05:51+00:00",
     "source_updated_at": "2026-12-28T11:41:00+00:00",
     "source_fingerprint": "1b84215423aef103",
     "current_territory": "Índia",
@@ -173343,7 +173343,7 @@
       },
       {
         "id": "HwTLtVyFN1k",
-        "title": "Relliscada a les fems. Dia 394 de la Volta al Món a Peu",
+        "title": "Relliscada als fems. Dia 394 de la Volta al Món a Peu",
         "days": [
           394
         ]
@@ -173762,6 +173762,13 @@
         "title": "Blaugrana son els colors: Fuuutbol Club Trabzonsport. Dia 214 de La Volta al Món a Peu",
         "days": [
           214
+        ]
+      },
+      {
+        "id": "VpEBBjpClTQ",
+        "title": "Tempesta: no gràcies. Dia 395 de la Volta al Món a Peu",
+        "days": [
+          395
         ]
       },
       {
