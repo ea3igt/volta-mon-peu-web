@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-30",
-    "updated_at": "2026-12-31T08:05:38+00:00",
+    "updated_at": "2026-12-31T15:05:35+00:00",
     "source_updated_at": "2026-12-30T12:28:48+00:00",
     "source_fingerprint": "3bc462c56dbf68cf",
     "current_territory": "Índia",
@@ -174321,6 +174321,13 @@
         "title": "La Genovesa. Dia 129 de La Volta al Món a Peu",
         "days": [
           129
+        ]
+      },
+      {
+        "id": "Sr2biNUfRiU",
+        "title": "Perill: Presència de Lleopards. Dia 396 de la Volta al Món a Peu",
+        "days": [
+          396
         ]
       },
       {
