@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-30",
-    "updated_at": "2026-12-31T05:06:40+00:00",
+    "updated_at": "2026-12-31T08:05:38+00:00",
     "source_updated_at": "2026-12-30T12:28:48+00:00",
     "source_fingerprint": "3bc462c56dbf68cf",
     "current_territory": "Índia",
@@ -174297,6 +174297,11 @@
       {
         "id": "RuXKtUf7U3M",
         "title": "La Volta al Món a Peu en 80 dies",
+        "days": []
+      },
+      {
+        "id": "SW3XcyfGWrs",
+        "title": "DIRECTE \"Campanades\" des de l'Índia!",
         "days": []
       },
       {
