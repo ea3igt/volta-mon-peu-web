@@ -4,7 +4,7 @@
     "traveller": "Enric Luzan",
     "source_url": "https://github.com/Ercoman2/GPX-LVM",
     "data_as_of": "2026-12-31",
-    "updated_at": "2027-01-01T05:26:11+00:00",
+    "updated_at": "2027-01-01T15:15:28+00:00",
     "source_updated_at": "2026-12-31T10:36:20+00:00",
     "source_fingerprint": "c05487a5a528fba2",
     "current_territory": "Índia",
@@ -174548,6 +174548,13 @@
         "title": "Sant Tornem-hi. Dia 49 de La Volta al Món a Peu",
         "days": [
           49
+        ]
+      },
+      {
+        "id": "ITE1GTfoG58",
+        "title": "Cap d'any de vaques sagrades. Dia 397 de la Volta al Món a Peu",
+        "days": [
+          397
         ]
       },
       {
